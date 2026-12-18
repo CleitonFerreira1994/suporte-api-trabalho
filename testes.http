@@ -1,32 +1,53 @@
-### 1. Listar todos os chamados
-GET https://zany-cod-q79jrq5rj49phxrpj-8080.app.github.dev/chamados
+### 1. Listar todos os chamados (200)
+GET https://congenial-funicular-q7gr6x6prwjc9vx7-8080.app.github.dev/chamados
 
-### 2. Buscar chamado por ID (Copie um ID gerado no teste 1 e substitua abaixo)
-GET https://zany-cod-q79jrq5rj49phxrpj-8080.app.github.dev/chamados/INSERIR_ID_CHAMADO
+### 2. Buscar por ID (200) - substitua <ID>
+GET https://congenial-funicular-q7gr6x6prwjc9vx7-8080.app.github.dev/chamados/5702706b-040a-499d-bd80-123ae954d319
 
-### 3. Filtrar chamados por setor
-GET https://zany-cod-q79jrq5rj49phxrpj-8080.app.github.dev/chamados/setor?nome=Financeiro
+### 3. Buscar por ID inexistente (404)
+GET https://congenial-funicular-q7gr6x6prwjc9vx7-8080.app.github.dev/chamados/id-inexistente-999
 
-### 4. Filtrar chamados por prioridade
-GET https://zany-cod-q79jrq5rj49phxrpj-8080.app.github.dev/chamados/prioridade?nivel=ALTA
+### 4. Filtrar por setor (200)
+GET https://congenial-funicular-q7gr6x6prwjc9vx7-8080.app.github.dev/chamados/setor?nome=financeiro
 
-### 5. Buscar chamados por texto no título
-GET https://zany-cod-q79jrq5rj49phxrpj-8080.app.github.dev/chamados/busca?texto=senha
+### 5. Filtrar por prioridade (200)
+GET https://congenial-funicular-q7gr6x6prwjc9vx7-8080.app.github.dev/chamados/prioridade?nivel=alta
 
-### 6. Listar chamados críticos (Prioridade ALTA e status diferente de RESOLVIDO)
-GET https://zany-cod-q79jrq5rj49phxrpj-8080.app.github.dev/chamados/criticos
+### 6. Buscar por título (200)
+GET https://congenial-funicular-q7gr6x6prwjc9vx7-8080.app.github.dev/chamados/busca?texto=impressora
 
-### 7. Resumo dos chamados por status
-GET https://zany-cod-q79jrq5rj49phxrpj-8080.app.github.dev/chamados/resumo
+### 7. Chamados críticos (200)
+GET https://congenial-funicular-q7gr6x6prwjc9vx7-8080.app.github.dev/chamados/criticos
 
-### 8. Cadastrar um novo chamado
-POST https://zany-cod-q79jrq5rj49phxrpj-8080.app.github.dev/chamados
+### 8. Resumo por status (200)
+GET https://congenial-funicular-q7gr6x6prwjc9vx7-8080.app.github.dev/chamados/resumo
+
+### 9. Cadastrar chamado (201)
+POST https://congenial-funicular-q7gr6x6prwjc9vx7-8080.app.github.dev/chamados
 Content-Type: application/json
 
 {
-  "titulo": "Configuração de rede e permissões AD",
+  "titulo": "Troca de SSD no notebook",
   "solicitante": "Cleiton",
-  "setor": "Suporte TI",
+  "setor": "TI",
   "prioridade": "ALTA",
   "status": "ABERTO"
 }
+
+### 10. Atualizar chamado existente (200) - substitua <ID>
+PUT https://congenial-funicular-q7gr6x6prwjc9vx7-8080.app.github.dev/chamados/8b3c7ab9-2a2c-46e0-b6a1-6b2c4544da5b
+Content-Type: application/json
+
+{
+  "titulo": "Troca de SSD no notebook - concluído",
+  "solicitante": "Cleiton",
+  "setor": "TI",
+  "prioridade": "MEDIA",
+  "status": "RESOLVIDO"
+}
+
+### 11. Excluir chamado (204) - substitua <ID>
+DELETE https://congenial-funicular-q7gr6x6prwjc9vx7-8080.app.github.dev/chamados/a9dce41e-e060-4ade-8208-2f3971468062
+
+### 12. Excluir ID inexistente (404)
+DELETE https://congenial-funicular-q7gr6x6prwjc9vx7-8080.app.github.dev/chamados/id-inexistente-999
